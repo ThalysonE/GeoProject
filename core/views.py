@@ -3,10 +3,12 @@ from django.views.generic import View
 
 from .utils import yelp_search, get_client_data
 
+
 class IndexView(View):
 
     def get(self, request, *args, **kwargs):
         items = []
+
         city = None
 
         while not city:
@@ -20,9 +22,9 @@ class IndexView(View):
 
         context = {
             'city': city,
-            'busca':False,
-
+            'busca': False
         }
+
         if loc:
             location = loc
         if q:
@@ -32,4 +34,4 @@ class IndexView(View):
                 'city': location,
                 'busca': True
             }
-        return render(request,'base.html', context)
+        return render(request, 'index.html', context)
